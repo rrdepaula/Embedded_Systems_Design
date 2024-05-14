@@ -16,6 +16,7 @@ out	SPL,R16
 ldi	R16,HIGH(RAMEND)
 out	SPL,R16
 
+
 ;Endereçamento Direto
 ldi	R16,0x00
 sts	0x0100,R16  ;Carrega a memória x0100 com o valor de R16 = x00 = d0
