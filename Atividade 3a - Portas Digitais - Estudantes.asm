@@ -9,7 +9,7 @@
 
 .include m328Pdef.inc
 .org 0x0000
----  R16,low(RAMEND)   ;Configura pilha
+ldi  R16,low(RAMEND)   ;Configura pilha
 ---  SPL,R16           
 ---
 ---  SPH,---
