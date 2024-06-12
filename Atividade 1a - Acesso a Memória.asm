@@ -15,21 +15,31 @@
   ldi	R16,LOW(RAMEND)    ; load low byte of RAMEND into r16 ..... ldi = load immediately
   out	SPL,R16            ; store r16 in stack pointer low   ..... out = out port
   ldi	R16,HIGH(RAMEND)   ; load high byte of RAMEND into r16
-  out	SPL,R16            ; store r16 in stack pointer high
+  out	SPH,R16            ; store r16 in stack pointer high
 
       ; The constant RAMEND is defined in the include file as the last address in SRAM.
 
 
       ;Endereçamento Direto
-  ldi	R16,0x00
+  ldi	R16,0x00           ;Carrega 0d00000000 em R16
   sts	0x0100,R16         ;Carrega a memória x0100 com o valor de R16 = x00 = d0 ..... sts = store direct to SRAM
+
+      ; Primeiro se coloca o destino, e depois o valor (p. ex. memoria destino 0x0100, valor: o que esta em R16)
+      ; Memoria 0x0100 pertence a Internal SRAM (acesso com LDS [LD e LDD] e STS [ST e STD]). Internal SRAM vai de 0x0100 a 0x08FF
+      ; LDS = Load Direct from SRAM
+      ; LD = Load inDirect
+      ; LDD = Load inDirect with Displacement
+      ; STS = Store direcT to SRAM
+      ; ST = Store indirecT
+      ; STD = Store indirecT with Displacement
+
 
 
       ;Endereçamento Indireto
   ldi	R17,0x01
   ldi	XL,0x01            ;Carrega X com x0101
   ldi	XH,0x01
-  st	X,R17              ;Carrega a memória x0101 com o valor de R17 = x01 = d1
+  st	X,R17              ;Carrega a memória x0101 com o valor de R17 = x01 = d1 ..... ST = Store indirecT
 
 
       ;Endereçamento Indireto com Incremento

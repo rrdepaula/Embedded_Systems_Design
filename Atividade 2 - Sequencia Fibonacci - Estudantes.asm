@@ -2,7 +2,7 @@
 ;Instituto de Física - UFRGS
 ;Prof. Milton A Tumelero
 ;
-;Atividade 1b: Sequencia de Fibonacci                               ;
+;Atividade 2: Sequencia de Fibonacci                               ;
 ; O Código desta atividade gera a sequencia de Fibonacci, F(i)=F(i-1)+F(i-2) e guarda em unidades de 2bytes da mram (2x8bits)  ;
 
 ; Comentarios apos ; nao saointerpretados pelo compilador
