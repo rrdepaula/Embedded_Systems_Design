@@ -49,3 +49,5 @@ SOMA:	add		f1l,f2l			; Soma bytes menores
 
 FIM:	nop				        ; Loop infinito de FIM.
 	   	rjmp	FIM
+
+; Atualizado em 20 JUN 24

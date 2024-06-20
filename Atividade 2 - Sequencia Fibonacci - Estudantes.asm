@@ -1,14 +1,16 @@
-;Projeto de Sistemas Embarcados - FIS01237
-;Instituto de Física - UFRGS
-;Prof. Milton A Tumelero
-;
-;Atividade 2: Sequencia de Fibonacci                               ;
-; O Código desta atividade gera a sequencia de Fibonacci, F(i)=F(i-1)+F(i-2) e guarda em unidades de 2bytes da mram (2x8bits)  ;
+           	; Projeto de Sistemas Embarcados - FIS01237
+           	; Instituto de Física - UFRGS
+           	; Prof. Milton A Tumelero
 
-; Comentarios apos ; nao saointerpretados pelo compilador
-; Preencha os comentários de cada instrução para depurar o código abaixo.
+           	; Atividade 2: Sequencia de Fibonacci                               ;
+           	; O Código desta atividade gera a sequencia de Fibonacci, F(i)=F(i-1)+F(i-2) e guarda em unidades de 2bytes da mram (2x8bits)  ;
 
-; 
+
+
+			; Comentarios apos ; nao sao interpretados pelo compilador
+			; Preencha os comentários de cada instrução para depurar o código abaixo.
+
+          	; Definicoes e diretivas
 
 .def f1h = R16   ; 
 .def f1l = R17   ; 
@@ -50,4 +52,5 @@ SOMA:	add		f1l,f2l		;
 		rjmp	SOMA		; 
 		
 FIM:	nop					; 
-		rjmp	FIM   
+		rjmp	FIM
+		

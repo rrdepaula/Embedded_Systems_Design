@@ -45,3 +45,5 @@ out	  PORTB,R16	       ; Ativa pull-up em porta B
 clr	  R16
 out   PORTD, R16       ; Limpa a porta D para saída
 ret                    ; Retorna para call
+
+; Atualizado em 20 JUN 24
