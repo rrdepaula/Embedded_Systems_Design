@@ -17,4 +17,6 @@
 
 ; Resposta:
 
+; Dividendo = 24396
+; Divisor = 7
 

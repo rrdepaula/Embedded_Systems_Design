@@ -46,3 +46,24 @@ pular_sub:
 loop:
     nop
     rjmp loop
+
+
+; Explicação:
+;    Inicialização:
+; Carregar o dividendo em R16.
+; Carregar o divisor em R17.
+; Limpar o registrador R18 para o quociente.
+; Limpar o registrador R19 para o resto.
+;
+;   Laço:
+; Definir um contador de bits para 8, pois estamos lidando com números de 8 bits.
+; Em cada iteração do laço, deslocar o dividendo para a esquerda e o resto para a esquerda através do carry.
+; Se o carry estiver definido ou o resto for menor que o divisor, pular a subtração.
+; Se o resto for maior ou igual ao divisor, subtrair o divisor do resto e incrementar o quociente.
+; Deslocar o quociente para a esquerda.
+; Decrementar a contagem de bits e repetir até que todos os bits sejam processados.
+;
+;   Corrigir o Quociente:
+; Rotacionar o quociente para a direita para corrigir seu valor final.
+;
+; Este exemplo oferece uma operação básica de divisão não assinada. Para divisão assinada ou operações mais complexas, passos adicionais são necessários para lidar com bits de sinal e condições de overflow.
