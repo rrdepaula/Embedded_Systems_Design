@@ -16,26 +16,32 @@
 ; Binário: 00000000 a 11111111
 
 ; Resposta:
+
 definicao:
     ldi R16,0xC8       ; 0xC8 = 200 ... R16 = Dividendo
     ldi R17,0x14       ; 0x14 = 20  ... R17 = Divisor
-    clr R18             ; R18 = Quociente
-    clr R19             ; R19 = Resto
-    ldi R20,8           ; R20 vai ser usado para contagem de bits
+    clr R18            ; R18 = Quociente
+    clr R19            ; R19 = Resto
+
+    ldi R20,8          ; R20 vai ser usado para contagem de bits
 
 divisao:
-    lsl R16
-    rol R19
-    brcs pular_sub
-    sub R19,R17
-    inc R18
+    lsl R16            ; Desloca para a esquerda o dividendo no carry
+    rol R19            ; Rotaciona para esquerda o resto com carry
+    brcs pular_sub     ; Se carry estiver definido, pula subtracao
 
-pular sub:
-    lsl R18
-    dec R20
-    brne divisao
+    cp R19,R17         ; Compara resto com divisor
+    brlo pular_sub     ; Se resto < divisor, pula subtracao
 
-    ror R18
+    sub R19,R17        ; Subtrai divisor do resto
+    inc R18            ; Incrementa quociente
+
+pular_sub:
+    lsl R18            ; Desloca quociente para a esquerda
+    dec R20            ; Decrementa contagem dos bits
+    brne divisao       ; Repete at que todos os bits sejam processados
+
+    ror R18            ; Rotaciona quociente para a direita para corrigir o valor final
 
 loop:
     nop
