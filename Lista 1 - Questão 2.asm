@@ -66,4 +66,6 @@ pular_sub:
 fim:
     nop
     rjmp fim
-    
+
+
+; Resposta: 0x2F em R20 e 0xA6 em R21
