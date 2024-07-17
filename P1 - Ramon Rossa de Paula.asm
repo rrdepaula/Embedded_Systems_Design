@@ -9,7 +9,7 @@
 ; Desenvolver um controle para luminosidade de uma lampada. 
 ; A lampada deve possuir 5 niveis distintos de luminosidade, 
 ; um desligado e quatro niveis com aumento gradativo. O controle do nivel
-; ser� realizado por um unico botao. A cada aperto do bota aumenta um nivel de luminosidade.
+; sera realizado por um unico botao. A cada aperto do botao aumenta um nivel de luminosidade.
 ; se o botao ficar apertado por aproximadamente 3 segundo a lampada desliga e o proximo aperto
 ; leva para o nivel de luminosidade mais baixo.
 ; Lembre que todas as linhas devem estar devidamente comentadas, inclusive as subrotinas.
@@ -28,6 +28,71 @@
 
 .include m328Pdef.inc      ; Inclui um subprograma ao codigo, que  compilado ate o fim para depois retornar ao codigo principal.
 .org 0x0000                ; Define a posicao atual da memoria.
+rjmp	inicio		;vai para SR inicio
+
+inicio:
+;Configuração do Stacker Pointer -> Define o SP no final da memória SRAM x08ff
+ldi	R16,LOW(RAMEND)    ; load low byte of RAMEND into r16 ..... ldi = load immediately
+out	SPL,R16            ; store r16 in stack pointer low   ..... out = out port
+ldi	R16,HIGH(RAMEND)   ; load high byte of RAMEND into r16
+out	SPH,R16  
+
+clr    R17   ; Limpa R17 que será usado para atualizar duty
+ldi    R18,0x53   ; Define R18 como decimal 83, para ser a diferença entre os níveis.
+ldi    R19,0x03   ; Define o numero de níveis para o duty
+mul    R18,R19    ; Calcula o valor de reset do PWM
+mov    R19,R0     ; Escreve o valor de reset em R19
+rjmp   config_pin
+
+config_pin:   ;configura PB0 como botão em estado de pull-up e PD6 como saída para o OC0A
+clr    R16
+out    DDRB,R16
+ser    R16
+out    PORTB,R16
+out    DDRD,R16
+rjmp   config_PWM
+
+config_PWM:
+ldi    R16,0b0100_00_11   ; Configura FPWM normal em modo não invertido. 
+out    TCCR0A,R16
+ldi    R16,0b000_00_100   ; Escolhe PS em 256
+out    TCCR0B,R16   
+clr    R17
+out    OCR0A,R17          ; Escolhe Duty inicial igual a zero
+rjmp   check_buttom
+
+check_buttom: ; Conferencia do botão
+sbic   PINB,0
+rjmp   check_buttom ; "se" não estiver apertado - retorna e testa novamente
+rjmp   program   ; "se" estiver apertado roda a SR program que aumenta o duty do PWM.
+
+program:
+cp     R17,R19  ; compara duty com o valor de reset
+breq   reset_PWM   ; "se" igual reseta o duty
+add    R17,R18     ; se diferente adicionar R18 no valor do duty para aumentar a luminosidade
+out    OCR0A,R17   ; Copia duty para PWM
+rjmp   reset_buttom
+
+reset_PWM:        ; Reinicia o Duty após chegar no nível máximo.
+clr    R17
+out    OCR0A,R17
+rjmp   reset_buttom
+
+reset_buttom:    ; Confere se o botão foi desapertado para reiniciar o ciclo.
+sbis   PINB,0
+rjmp   reset_buttom
+rjmp   check_buttom
+
+
+
+
+
+
+
+
+
+
+
 
 rjmp	config		;vai para SR config
 ---    ---
